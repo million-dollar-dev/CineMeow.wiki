@@ -1,52 +1,64 @@
-# CineMeow Features Index
-
-This page is the central index for all CineMeow feature specifications.
-
-Use this page to find feature documentation, track implementation progress, and maintain a consistent overview of the project.
-
-## 1. Backend Features
-
-| Feature | Description | Status |
-|---|---|---|
-| [Refactor Backend Services](Feature-Refactor-Backend-Services) | Organize backend services into a Maven multi-module structure and group core domains under the `core` parent module. | Planned |
-| [Authentication](Feature-Authentication) | Authentication and authorization functionality. | Not Started |
-| [User Profile](Feature-User-Profile) | User profile management. | Not Started |
-
-## 2. Movie and Cinema Features
-
-| Feature | Description | Status |
-|---|---|---|
-| [Movie Management](Feature-Movie-Management) | Manage movie information. | Not Started |
-| [Cinema Management](Feature-Cinema-Management) | Manage cinemas and auditoriums. | Not Started |
-| [Showtime Management](Feature-Showtime-Management) | Manage movie showtimes and schedules. | Not Started |
-
-## 3. Booking and Payment Features
-
-| Feature | Description | Status |
-|---|---|---|
-| [Booking](Feature-Booking) | Manage ticket booking and seat selection. | Not Started |
-| [Payment](Feature-Payment) | Process payments and track payment status. | Not Started |
-
-## 4. Other Features
-
-| Feature | Description | Status |
-|---|---|---|
-| [Promotion Management](Feature-Promotion-Management) | Manage promotions and discount rules. | Not Started |
-| [Notification](Feature-Notification) | Send booking and payment notifications. | Not Started |
-
-## 5. Status Definitions
-
-- **Planned**: Documented and planned for implementation.
-- **In Progress**: Currently being implemented.
-- **Completed**: Implementation and verification are complete.
-- **Blocked**: Implementation is blocked by a dependency or unresolved issue.
-- **Not Started**: Not yet scheduled or started.
-
-## 6. Documentation Guidelines
-
-- Create one Wiki page for each major feature.
-- Use the naming convention `Feature-Feature-Name`.
-- Include the purpose, scope, implementation plan, acceptance criteria, risks, and definition of done.
-- Add each new feature page to this index.
-- Update the feature status when implementation progresses.
-- Keep detailed implementation tasks and bug reports in GitHub Issues.
+# CineMeow Feature Index & Roadmap
+This page serves as the single source of truth for tracking the implementation status, architectural scope, and service dependencies for all CineMeow platform features.
+> [!TIP]
+> Before implementing any new feature, register it here with an allocated `FEAT-XXX` code, specify its target microservices, and link its design document.
+---
+## Status Legend
+| Status | Badge | Definition |
+| :--- | :---: | :--- |
+| **Live** | `🟢 Live` | Fully implemented, tested, and running in production/staging. |
+| **In Progress** | `🟡 In Progress` | Currently being implemented or under code review. |
+| **Planned** | `🔵 Planned` | Requirements and acceptance criteria approved; ready for sprint backlog. |
+| **In Design** | `🟣 In Design` | Architecture, data modeling, or API contract discussion underway. |
+---
+## Comprehensive Feature Catalog
+| Code | Feature Title | Target Microservices | Priority | Status | Specification Doc |
+| :---: | :--- | :--- | :---: | :---: | :--- |
+| **FEAT-001** | Real-time Seat Hold & Release | `booking-service`, Redis | P0 | `🟢 Live` | [[Feature-Booking]] |
+| **FEAT-002** | Payment Gateway Integration (VNPay / MoMo) | `payment-service` | P0 | `🟢 Live` | [[Feature-Payment]] |
+| **FEAT-003** | Cinema & Screen Topology Management | `cinema-service`, `admin-frontend` | P1 | `🟢 Live` | [[Feature-Cinema-Management]] |
+| **FEAT-004** | Dynamic Showtime Scheduling Engine | `showtime-service`, `movie-service` | P1 | `🟢 Live` | [[Feature-Showtimes]] |
+| **FEAT-005** | Discount Engine & Voucher Rules | `promotion-service` | P1 | `🟡 In Progress` | [[Feature-Promotion]] |
+| **FEAT-006** | Concession (FnB) Ordering & Bundling | `booking-service`, `fnb-service` | P2 | `🟡 In Progress` | [[Feature-FnB-Concessions]] |
+| **FEAT-007** | Automated Ticket Refund & Cancellation | `booking-service`, `payment-service` | P1 | `🔵 Planned` | [[Feature-Refund-Handling]] |
+| **FEAT-008** | Loyalty Points & Customer Tiering | `profile-service`, `promotion-service` | P2 | `🔵 Planned` | [[Feature-Loyalty-Program]] |
+| **FEAT-009** | Multi-Branch / Tenant Operations | `cinema-service`, `auth-service` | P2 | `🟣 In Design` | [[Feature-Tenant-Management]] |
+| **FEAT-010** | Electronic Invoicing & Audit Export | `payment-service`, `notification-service` | P3 | `🟣 In Design` | [[Feature-E-Invoicing]] |
+---
+## How to Register a New Feature
+When proposing a new capability:
+1. **Assign an Identifier:** Allocate the next available sequential ID (`FEAT-011`, `FEAT-012`, etc.).
+2. **Define Ownership:** Identify all affected microservices (e.g., `booking-service`, `frontend/admin-frontend`).
+3. **Assign Initial Status:** Set to `🟣 In Design`.
+4. **Create Specification:** Create a dedicated Wiki page named `Feature-<Name>` using the template below.
+5. **Update Status:** As development progresses through PRs, update the badge to `🟡 In Progress` and finally `🟢 Live`.
+---
+## Feature Specification Template
+Use this structure when creating individual `Feature-<Name>` Wiki pages:
+```markdown
+# Feature Specification: [Feature Name]
+- **Feature ID:** FEAT-XXX
+- **Status:** [🟣 In Design | 🔵 Planned | 🟡 In Progress | 🟢 Live]
+- **Target Services:** [e.g., booking-service, payment-service]
+- **Primary Owner / Author:** [Team / Tech Lead]
+## 1. Overview & Business Value
+[Brief description of what this feature does and why it is needed.]
+## 2. Business Rules & Acceptance Criteria
+- Rule 1: ...
+- Rule 2: ...
+## 3. Architecture & Affected Components
+- **APIs Exposed:** `POST /api/v1/...`
+- **Events Published / Consumed:** `ticket.booked.v1`
+- **Database Schema Changes:** [New tables or migration scripts]
+## 4. Sequence Diagram (Optional)
+\`\`\`mermaid
+sequenceDiagram
+    participant User
+    participant Gateway
+    participant Service
+    User->>Gateway: Request
+    Gateway->>Service: Forward
+\`\`\`
+## 5. Security & Edge Cases
+- Rate limiting considerations
+- Failure fallbacks and idempotency guarantees
