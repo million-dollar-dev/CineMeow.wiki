@@ -30,7 +30,7 @@ This page is the central index for tracking feature specifications, implementati
 
 | Feature ID | Feature Title | Target Modules / Services | Status | Specification |
 |---|---|---|---|---|
-| CM-000002 | Refactor UI | `frontend/client`, `frontend/admin` | 🟢 Live | [Feature Specification](Feature-Payment) |
+| CM-000002 | Feature: Comprehensive Admin Portal UI/UX Refactoring & Design System | `frontend/admin` | 🟢 Live | [Feature Specification](Feature‐Comprehensive‐Admin‐Portal‐Refactoring‐Design‐System‐CM‐000002) |
 
 ### 2.3 Cinema and Showtime
 
