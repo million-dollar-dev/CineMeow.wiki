@@ -6,7 +6,7 @@
 
 ## 📚 Documentation
 
-- [📋 Feature Index & Roadmap](Features-Index)
+- [📋 Feature Index & Roadmap](Features‐Index)
 - [🏗️ Backend Architecture](Architecture-Backend-Structure)
 
 ---
