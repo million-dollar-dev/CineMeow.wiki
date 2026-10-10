@@ -1,39 +1,98 @@
-# CineMeow Wiki
+# 🎬 CineMeow Technical Wiki
 
-Welcome to the CineMeow technical documentation.
+Welcome to the technical documentation and architectural reference for **CineMeow** — an enterprise-grade, distributed movie ticketing, concession, and cinema operations management platform.
 
-This Wiki contains the project's architecture, feature specifications, development guidelines, and deployment documentation.
+> [!NOTE]
+> This Wiki is continuously updated alongside our code. Every architectural decision, service contract, and business rule is documented here.
 
-## Documentation
+---
 
-### Architecture
-- [[Project Overview](https://chatgpt.com/c/Project-Overview)](Project-Overview)
-- [[System Architecture](https://chatgpt.com/c/System-Architecture)](System-Architecture)
-- [[Microservices Design](https://chatgpt.com/c/Microservices-Design)](Microservices-Design)
+## 📑 Table of Contents
 
-### Feature Specifications
-- [[Booking](https://chatgpt.com/c/Feature-Booking)](Feature-Booking)
-- [[Payment](https://chatgpt.com/c/Feature-Payment)](Feature-Payment)
-- [[Tenant Management](https://chatgpt.com/c/Feature-Tenant-Management)](Feature-Tenant-Management)
+- [System Architecture](#-system-architecture)
+- [Microservices Catalog](#-microservices-catalog)
+- [Feature Documentation & Index](#-feature-documentation--index)
+- [Development & Engineering Standards](#-development--engineering-standards)
+- [Deployment & Infrastructure](#-deployment--infrastructure)
+- [Documentation Principles](#-documentation-principles)
 
-### Development
-- [[Development Workflow](https://chatgpt.com/c/Development-Workflow)](Development-Workflow)
+---
 
-### Deployment
-- [[Deployment Guide](https://chatgpt.com/c/Deployment-Guide)](Deployment-Guide)
+## 🏛️ System Architecture
 
-## Feature Development Workflow
+High-level architecture, communication protocols, and cross-cutting design patterns:
 
-1. Define the feature requirements.
-2. Document business rules and acceptance criteria.
-3. Design the API and data model.
-4. Identify affected microservices.
-5. Implement and test the feature.
-6. Update the documentation when the implementation changes.
+| Document | Description | Link |
+| :--- | :--- | :--- |
+| **Project Overview** | Business domain, high-level capabilities, and system goals | [[Project-Overview]] |
+| **System Architecture** | Overall topological diagram, gateways, load balancing, and tech stack | [[System-Architecture]] |
+| **Microservices Design** | Event-driven architecture, synchronous vs. asynchronous patterns, and messaging | [[Microservices-Design]] |
+| **Security & Auth Architecture** | Distributed authentication (JWT), RBAC authorization, and API Gateway token validation | [[Security-And-Authentication]] |
+| **Data Architecture** | Database-per-service pattern, consistency models, and transaction management | [[Data-Architecture]] |
 
-## Documentation Principles
+---
 
-- Keep documentation consistent with the actual implementation.
-- Document important business rules and technical decisions.
-- Link related features and architecture documents.
-- Never store passwords, API keys, tokens, or other secrets in the Wiki.
+## 🧩 Microservices Catalog
+
+Quick reference for service responsibilities and domains:
+
+| Service | Target Directory | Primary Responsibility | Route Prefix |
+| :--- | :--- | :--- | :--- |
+| **API Gateway** | `api-gateway/` | Single entry point, routing, rate limiting, SSL termination | `/api/**` |
+| **Auth Service** | `auth-service/` | Identity management, token issuance, credential verification | `/api/auth/**` |
+| **Booking Service** | `booking-service/` | Seat holding, order orchestration, ticket state machines | `/api/bookings/**` |
+| **Payment Service** | `payment-service/` | Payment gateway integration, idempotency, refund processing | `/api/payments/**` |
+| **Cinema Service** | `core/cinema-service/` | Theaters, screen halls, seat layout topologies | `/api/cinemas/**` |
+| **Movie Service** | `core/movie-service/` | Film catalogue, metadata, genres, age ratings | `/api/movies/**` |
+| **Showtime Service** | `core/showtime-service/`| Scheduling, theater room allocation, time clash detection | `/api/showtimes/**` |
+| **Promotion Service** | `core/promotion-service/` | Discounts, coupon validation, pricing discount engines | `/api/promotions/**` |
+| **Notification Service**| `notification-service/` | Transactional emails, SMS alerts, booking receipts | Event-driven (Kafka) |
+
+---
+
+## 📌 Feature Documentation & Index
+
+We maintain a centralized tracking index to manage all implemented, in-progress, and planned features across all microservices:
+
+👉 **[Go to Feature Index & Roadmap](Features-Index)**
+
+### Core Feature Specifications
+- [[Ticket Booking Engine|Feature-Booking]]
+- [[Payment & Transactions|Feature-Payment]]
+- [[Cinema & Seat Layout Management|Feature-Cinema-Management]]
+- [[Showtime Scheduling Engine|Feature-Showtimes]]
+- [[Promotion & Voucher Validation|Feature-Promotion]]
+- [[Tenant & Branch Management|Feature-Tenant-Management]]
+
+---
+
+## 🛠️ Development & Engineering Standards
+
+All contributors must adhere to team conventions and quality standards:
+
+- [[Development Workflow & Setup|Development-Workflow]] : Local prerequisite installation, Docker Compose setup, and runner instructions.
+- [[Git Commit Best Practices|Git-Commit-Best-Practices]] : Atomic commits, Conventional Commits format (`feat`, `fix`, `chore`, `docs`), and PR templates.
+- [[RESTful API & Error Design Standards|API-Standards]] : Consistent response schemas (`ApiResponse<T>`), HTTP status codes, and error payloads.
+- [[Database Migration Standards|Database-Guidelines]] : Liquibase / Flyway migration workflows and schema versioning.
+
+---
+
+## 🚀 Deployment & Infrastructure
+
+- [[Deployment Guide|Deployment-Guide]] : Containerization (Docker), Kubernetes manifests, and environment variables.
+- [[CI/CD Pipelines|CI-CD-Pipelines]] : Automated GitHub Actions pipelines for linting, testing, and artifact building.
+- [[Observability & Monitoring|Observability-Guide]] : Distributed tracing (OpenTelemetry), metrics (Prometheus), and centralized logging.
+
+---
+
+## 🔄 Feature Development Lifecycle
+
+When planning and introducing a new feature to the platform:
+
+```mermaid
+flowchart LR
+    A["1. Define Scope"] --> B["2. Spec & Architecture"]
+    B --> C["3. API & Schema Contract"]
+    C --> D["4. Implementation"]
+    D --> E["5. Integration Testing"]
+    E --> F["6. Wiki & Spec Update"]
