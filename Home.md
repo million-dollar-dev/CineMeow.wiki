@@ -54,7 +54,7 @@ Quick reference for service responsibilities and domains:
 
 We maintain a centralized tracking index to manage all implemented, in-progress, and planned features across all microservices:
 
-👉 **[Go to Feature Index & Roadmap](Features-Index)**
+👉 **[Go to Feature Index & Roadmap](Features‐Index)**
 
 ### Core Feature Specifications
 - [[Ticket Booking Engine|Feature-Booking]]
