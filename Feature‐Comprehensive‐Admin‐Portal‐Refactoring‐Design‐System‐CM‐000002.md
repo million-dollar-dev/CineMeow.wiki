@@ -2,7 +2,7 @@
 
 | Metadata | Details |
 | :--- | :--- |
-| **Feature ID** | FEAT-UI-001 |
+| **Feature ID** | CM-000002 |
 | **Category** | Frontend / Design System / UX Harmonization |
 | **Target Services** | `frontend/admin-frontend`, `design-system` |
 | **Status** | Live |
