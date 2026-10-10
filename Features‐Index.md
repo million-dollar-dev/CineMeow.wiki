@@ -12,18 +12,12 @@ This page serves as the single source of truth for tracking the implementation s
 | **In Design** | `🟣 In Design` | Architecture, data modeling, or API contract discussion underway. |
 ---
 ## Comprehensive Feature Catalog
-| Code | Feature Title | Target Microservices | Priority | Status | Specification Doc |
+| Code | Feature Title | Target Microservices | Status | Specification Doc |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| **CM-0000001** | Refactor Backend Services into a Parent Module | core service | P0 | `🔵 Planned` | [[Feature‐Refactor‐Backend‐Services‐CM‐000001]] |
-| **FEAT-002** | Payment Gateway Integration (VNPay / MoMo) | `payment-service` | P0 | `🟢 Live` | [[Feature-Payment]] |
-| **FEAT-003** | Cinema & Screen Topology Management | `cinema-service`, `admin-frontend` | P1 | `🟢 Live` | [[Feature-Cinema-Management]] |
-| **FEAT-004** | Dynamic Showtime Scheduling Engine | `showtime-service`, `movie-service` | P1 | `🟢 Live` | [[Feature-Showtimes]] |
-| **FEAT-005** | Discount Engine & Voucher Rules | `promotion-service` | P1 | `🟡 In Progress` | [[Feature-Promotion]] |
-| **FEAT-006** | Concession (FnB) Ordering & Bundling | `booking-service`, `fnb-service` | P2 | `🟡 In Progress` | [[Feature-FnB-Concessions]] |
-| **FEAT-007** | Automated Ticket Refund & Cancellation | `booking-service`, `payment-service` | P1 | `🔵 Planned` | [[Feature-Refund-Handling]] |
-| **FEAT-008** | Loyalty Points & Customer Tiering | `profile-service`, `promotion-service` | P2 | `🔵 Planned` | [[Feature-Loyalty-Program]] |
-| **FEAT-009** | Multi-Branch / Tenant Operations | `cinema-service`, `auth-service` | P2 | `🟣 In Design` | [[Feature-Tenant-Management]] |
-| **FEAT-010** | Electronic Invoicing & Audit Export | `payment-service`, `notification-service` | P3 | `🟣 In Design` | [[Feature-E-Invoicing]] |
+| **CM-000001** | Refactor Backend Services into a Parent Module | core service | `🔵 Planned` | [[Feature‐Refactor‐Backend‐Services‐CM‐000001]] |
+| **CM-000002** | Refactor UI | `frontend-client`, `frontend-admin` | `🟢 Live` | [[Feature-Payment]] |
+| **FEAT-003** | Cinema & Screen Topology Management | `cinema-service`, `admin-frontend` | `🟢 Live` | [[Feature-Cinema-Management]] |
+| **FEAT-004** | Dynamic Showtime Scheduling Engine | `showtime-service`, `movie-service` | `🟢 Live` | [[Feature-Showtimes]] |
 ---
 ## How to Register a New Feature
 When proposing a new capability:
