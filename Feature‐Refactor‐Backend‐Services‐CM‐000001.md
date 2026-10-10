@@ -1,297 +1,157 @@
 # Feature: Refactor Backend Services into a Parent Module
 
+| Metadata | Details |
+| :--- | :--- |
+| **Feature ID** | CM-000001 |
+| **Category** | Architecture / Refactoring |
+| **Target Scope** | `backend/`, `core/` (Multi-module Maven) |
+| **Status** | In Progress |
+| **Primary Owner** | Backend Core Team |
+
+---
+
 ## 1. Overview
 
 ### 1.1 Purpose
-
-Refactor the CineMeow backend project structure by grouping core business-domain services under a parent Maven module named `core`.
-
-The goal is to establish a clear and maintainable module hierarchy, simplify project organization, and prepare the backend for future development and integration.
+Consolidate CineMeow's independent backend services into a unified multi-module Maven project hierarchy. Core business-domain services are aggregated under a dedicated parent module named `core` to establish clear module boundaries, simplify dependency management, and prepare the codebase for scalable development.
 
 ### 1.2 Background
-
-Previously, backend services were organized as separate projects and could be started independently.
-
-As the project grows, maintaining multiple project structures and configurations becomes more difficult.
-
-This refactoring will consolidate the backend source code into a single repository with a Maven multi-module structure.
+Previously, backend services existed as detached projects with individual lifecycles and build configurations. As system complexity grew, maintaining independent POMs and configurations introduced duplication and drift. This refactoring unifies all backend code into a single repository and multi-module build hierarchy.
 
 ### 1.3 Target Structure
 
-The target project structure is:
+```text
+project/
+├── pom.xml (Root aggregator)
+├── frontend/
+│   ├── admin/
+│   └── client/
+└── backend/
+    ├── pom.xml (Backend aggregator & dependency management)
+    ├── api-gateway/
+    ├── auth/
+    ├── core/
+    │   ├── pom.xml (Core domain aggregator)
+    │   ├── profile/
+    │   ├── movie/
+    │   ├── cinema/
+    │   ├── showtime/
+    │   └── promotion/
+    ├── booking/
+    ├── payment/
+    └── notification/
+```
 
-    project/
-    ├── pom.xml
-    ├── frontend/
-    │   ├── admin/
-    │   └── client/
-    └── backend/
-        ├── pom.xml
-        ├── api-gateway/
-        ├── auth/
-        ├── core/
-        │   ├── pom.xml
-        │   ├── profile/
-        │   ├── movie/
-        │   ├── cinema/
-        │   ├── showtime/
-        │   └── promotion/
-        ├── booking/
-        ├── payment/
-        └── notification/
+- **Core Parent:** Aggregates `profile`, `movie`, `cinema`, `showtime`, and `promotion`.
+- **Top-level Backend Modules:** Infrastructure and autonomous edge services (`api-gateway`, `auth`, `booking`, `payment`, `notification`) remain directly under `backend/`.
 
-The `core` module will group the following business-domain modules:
+---
 
-- `profile`
-- `movie`
-- `cinema`
-- `showtime`
-- `promotion`
+## 2. Goals & Objectives
 
-Other backend modules will remain at the `backend` level.
+- Establish a predictable, standardized Maven multi-module hierarchy.
+- Consolidate backend source code into a single, cohesive repository.
+- Centralize shared dependency management and build plugins without creating tight runtime coupling.
+- Preserve 100% of existing business logic, API contracts, and database operations.
+- Improve build velocity, CI/CD reproducibility, and local development setup.
 
-## 2. Goals
-
-- Organize core business-domain services under the `core` parent module.
-- Consolidate backend projects into a single repository.
-- Establish a consistent Maven multi-module structure.
-- Centralize common Maven configuration where appropriate.
-- Preserve existing business logic and functionality during refactoring.
-- Make the backend easier to maintain, build, test, and extend.
+---
 
 ## 3. Scope
 
-### 3.1 In Scope
+| Category | In Scope | Out of Scope |
+| :--- | :--- | :--- |
+| **Project Structure** | • Directory restructuring to target layout<br>• Maven POM hierarchy setup (`root`, `backend`, `core`)<br>• Inter-module dependency mapping | • Implementing new functional business features<br>• Rewriting existing domain services or business logic |
+| **Build & Config** | • Dependency version convergence<br>• Maven plugin management centralization<br>• Build verification from project root | • Redesigning database schemas<br>• Changing API endpoints or contracts |
+| **Infrastructure** | • Verifying local application entry points | • Introducing Kubernetes, Helm, or new cloud orchestrations |
 
-- Review the existing Maven configuration of each backend service.
-- Reorganize source code into the target directory structure.
-- Configure the root, backend, and core Maven POM files.
-- Configure the child modules under `core`.
-- Update Maven dependencies and module references.
-- Resolve compilation and dependency issues caused by refactoring.
-- Verify that the backend builds successfully from the intended project directory.
-- Document the resulting module structure and build process.
+> [!WARNING]
+> Any changes to runtime port mapping, shared packaging (monolithic jar), or application startup must be explicitly scoped separately if intended for this phase.
 
-### 3.2 Out of Scope
-
-- Implementing new business features.
-- Changing existing business rules or API behavior.
-- Redesigning the database schema.
-- Rewriting business logic unless required to resolve migration issues.
-- Introducing new infrastructure such as Kubernetes or Helm.
-
-Changes to application startup, service communication, deployment, and port configuration must be explicitly included in the scope if they are expected to be completed by this feature.
+---
 
 ## 4. Module Responsibilities
 
-### 4.1 Root Module
+### 4.1 Maven Aggregators
 
-Location: `project/pom.xml`
+| Module | Location | Type | Responsibility |
+| :--- | :--- | :--- | :--- |
+| **Root** | `project/pom.xml` | Aggregator | Coordinates whole-project build lifecycle. |
+| **Backend** | `backend/pom.xml` | Parent / Aggregator | Manages backend dependency versions (`dependencyManagement`) and plugin configurations. |
+| **Core** | `backend/core/pom.xml` | Domain Parent | Aggregates domain modules. **Not a shared utility library.** |
 
-Responsibilities:
+### 4.2 Core Domain Services (`backend/core/`)
 
-- Define the overall Maven project structure.
-- Provide common project-level configuration where appropriate.
-- Coordinate the project build where applicable.
+- **Profile:** Manages user account profile states, customer data, and preferences.
+- **Movie:** Owns film catalogue metadata, genres, age limits, and media assets.
+- **Cinema:** Manages physical theaters, auditoriums, and seat topological maps.
+- **Showtime:** Manages scheduling calendar, auditorium slot allocation, and conflict detection.
+- **Promotion:** Manages voucher issuance, discount calculation rules, and active campaigns.
 
-### 4.2 Backend Parent Module
+### 4.3 Autonomous Services (`backend/`)
 
-Location: `backend/pom.xml`
+- **API Gateway:** Global reverse proxy, routing, SSL, and rate limiting.
+- **Auth:** Identity validation, JWT generation, and RBAC token checks.
+- **Booking:** Ticket reservation workflows, seat locking, and checkout state machines.
+- **Payment:** External payment gateway integrations (VNPay, MoMo) and transaction auditing.
+- **Notification:** Asynchronous customer alerts, email receipts, and SMS gateways.
 
-Responsibilities:
+---
 
-- Aggregate backend modules.
-- Manage common backend dependency versions and build configuration where appropriate.
-- Define the relationship between `core` and other backend modules.
+## 5. Architectural Constraints
 
-### 4.3 Core Parent Module
+- **No Shared Dumping Ground:** The `core` module must remain an aggregator; it must not hold miscellaneous utility code or cross-domain helpers.
+- **Strict Boundary Ownership:** Each child module strictly owns its respective domain entities, repositories, and APIs.
+- **Zero Circular Dependencies:** Maven dependencies between modules must be strictly acyclic.
+- **Runtime vs. Build Time Separation:** Grouping modules under a common Maven parent does not equate to running on a single port or within a single JVM.
 
-Location: `backend/core/pom.xml`
+> [!IMPORTANT]
+> If the eventual requirement is to run core services inside a unified Spring Boot application runtime, a distinct entry-point artifact and configuration packaging strategy must be defined separately.
 
-Responsibilities:
+---
 
-- Aggregate the `profile`, `movie`, `cinema`, `showtime`, and `promotion` modules.
-- Manage common Maven configuration for child modules where appropriate.
-- Organize the core business-domain module hierarchy.
+## 6. Implementation Roadmap
 
-The `core` module is a Maven parent and aggregator. It is not intended to be a shared utility library.
+### Phase 1: Dependency & Baseline Analysis
+- [ ] Map all existing dependencies, plugins, and third-party libraries across services.
+- [ ] Identify duplicate dependency versions and establish a version baseline.
+- [ ] Document existing port configurations, application profiles, and database connections.
 
-### 4.4 Core Child Modules
+### Phase 2: Maven Multi-Module Hierarchy Setup
+- [ ] Configure `project/pom.xml` root POM.
+- [ ] Configure `backend/pom.xml` with shared `<dependencyManagement>`.
+- [ ] Configure `backend/core/pom.xml` as the parent aggregator.
+- [ ] Declare parent coordinates and module references across all child POMs.
 
-**Profile Module**
+### Phase 3: Code Migration & Path Realignment
+- [ ] Move service directories into their target layout.
+- [ ] Correct relative paths in configuration files and resource bundles.
+- [ ] Update build scripts, CI configurations, and local startup profiles.
 
-- Manage user profile-related business logic.
-- Own profile-specific services, entities, repositories, and APIs where applicable.
+### Phase 4: Build Verification & Validation
+- [ ] Execute clean build: `mvn clean compile` from root directory.
+- [ ] Run full test suites across all child modules.
+- [ ] Verify application boot and sanity-check health endpoints for each service.
 
-**Movie Module**
+---
 
-- Manage movie information and movie-related business logic.
-- Own movie-specific services, entities, repositories, and APIs where applicable.
+## 7. Risk Management
 
-**Cinema Module**
+| Risk | Impact | Mitigation Strategy |
+| :--- | :---: | :--- |
+| **Invalid POM Parent References** | High | Validate relative paths (`<relativePath>`), group IDs, and version coordinates explicitly before migration. |
+| **Dependency Version Conflicts** | High | Standardize versions within `backend/pom.xml` under `<dependencyManagement>` to prevent transitively conflicting JARs. |
+| **Broken Configuration / Resource Paths** | Medium | Audit Spring `application.yml` resource loaders, file references, and classpath locations after directory relocations. |
+| **Accidental Business Logic Drift** | High | Restrict changes strictly to build files and directory paths. Run automated tests to verify zero behavioral changes. |
+| **Misconception of Single-Port Execution** | Medium | Clarify in documentation that multi-module packaging does not automatically unify runtime process execution. |
 
-- Manage cinema and auditorium-related business logic.
-- Own cinema-specific services, entities, repositories, and APIs where applicable.
+---
 
-**Showtime Module**
+## 8. Definition of Done (DoD)
 
-- Manage showtime scheduling and related business logic.
-- Own showtime-specific services, entities, repositories, and APIs where applicable.
-
-**Promotion Module**
-
-- Manage promotions and discount-related business logic.
-- Own promotion-specific services, entities, repositories, and APIs where applicable.
-
-Each child module should retain ownership of its domain logic and related components.
-
-### 4.5 Other Backend Modules
-
-The following modules remain at the `backend` level:
-
-- `api-gateway`
-- `auth`
-- `booking`
-- `payment`
-- `notification`
-
-Their dependency and runtime relationships must be verified during refactoring.
-
-## 5. Implementation Plan
-
-### 5.1 Phase 1: Analyze Existing Projects
-
-- [ ] Review the existing structure of each backend service.
-- [ ] Identify Maven dependencies and parent POMs.
-- [ ] Identify duplicated dependency versions and build configurations.
-- [ ] Record existing application entry points and port configurations.
-- [ ] Identify dependencies between business domains.
-- [ ] Document the current build and startup process.
-
-### 5.2 Phase 2: Establish the Maven Hierarchy
-
-- [ ] Configure the root `pom.xml`.
-- [ ] Configure `backend/pom.xml` as the backend parent and aggregator where appropriate.
-- [ ] Configure `backend/core/pom.xml` as the parent and aggregator for core modules.
-- [ ] Register the five core child modules.
-- [ ] Update child POM parent references and artifact coordinates where necessary.
-- [ ] Verify module paths and parent-child relationships.
-- [ ] Review shared dependency and plugin management.
-
-### 5.3 Phase 3: Migrate and Integrate Modules
-
-- [ ] Move or reorganize source code into the target structure.
-- [ ] Update Maven dependencies and internal module references.
-- [ ] Resolve duplicate or conflicting dependency versions.
-- [ ] Preserve configuration files and required resources.
-- [ ] Verify module boundaries and dependency directions.
-- [ ] Update build scripts and documentation where necessary.
-
-### 5.4 Phase 4: Build and Verify
-
-- [ ] Run a Maven build from the intended project or backend root.
-- [ ] Confirm that all intended modules compile successfully.
-- [ ] Run existing unit and integration tests where available.
-- [ ] Verify that module-specific resources are packaged correctly.
-- [ ] Check that existing APIs and business functionality remain unchanged.
-- [ ] Document any remaining startup, port, or deployment changes.
-
-## 6. Architecture Constraints
-
-- The `core` parent module must not become a dumping ground for business logic.
-- Each child module must own its domain-specific business logic.
-- Circular Maven dependencies between modules must be avoided.
-- Cross-module dependencies must be explicit and justified.
-- Common Maven configuration should be centralized only when it benefits multiple modules.
-- Maven module structure must be documented separately from runtime architecture.
-- Existing business behavior should remain unchanged unless a change is explicitly approved.
-- Module dependencies must follow a clear and maintainable direction.
-
-**Important:** Grouping services under a Maven parent does not automatically make them run as one application or use a single HTTP port.
-
-If the final goal is to run the backend as one Spring Boot application, an appropriate application entry point and runtime packaging strategy must also be defined.
-
-## 7. Acceptance Criteria
-
-- [ ] All intended backend modules exist in the target repository structure.
-- [ ] `core` correctly aggregates the five core business-domain modules.
-- [ ] Maven parent references and module declarations are valid.
-- [ ] The intended Maven build completes successfully.
-- [ ] Existing tests pass, or known failures are documented.
-- [ ] No unintended business logic or API behavior changes are introduced.
-- [ ] Module dependencies are explicit and have no circular dependency problems.
-- [ ] Required resources and configuration files remain available.
-- [ ] The build process and module structure are documented.
-- [ ] Remaining runtime or deployment work is clearly identified.
-
-## 8. Risks and Considerations
-
-### 8.1 Incorrect Maven Parent References
-
-**Risk:** Child modules may reference the wrong parent POM or use inconsistent artifact coordinates.
-
-**Mitigation:**
-- Verify `groupId`, `artifactId`, and `version`.
-- Verify relative POM paths.
-- Build the project from the intended parent directory.
-
-### 8.2 Missing Dependencies After Moving Modules
-
-**Risk:** Compilation may fail because dependencies or internal module references were not updated.
-
-**Mitigation:**
-- Review dependency declarations.
-- Update internal module dependencies.
-- Build the complete module hierarchy.
-
-### 8.3 Dependency Version Conflicts
-
-**Risk:** Different services may use incompatible versions of the same dependency.
-
-**Mitigation:**
-- Review existing dependency versions.
-- Centralize dependency management where appropriate.
-- Verify compatibility before upgrading dependencies.
-
-### 8.4 Broken Resource or Configuration Paths
-
-**Risk:** Applications may fail to load configuration files or resources after the directory structure changes.
-
-**Mitigation:**
-- Verify resource directories.
-- Test configuration loading.
-- Check packaging and runtime resource paths.
-
-### 8.5 Unintended Business Behavior Changes
-
-**Risk:** Refactoring may accidentally change existing behavior.
-
-**Mitigation:**
-- Keep changes focused on project structure and Maven configuration.
-- Run existing tests.
-- Verify important API flows after migration.
-
-### 8.6 Confusion Between Modules and Running Services
-
-**Risk:** Developers may assume that grouping modules under `core` automatically consolidates runtime execution.
-
-**Mitigation:**
-- Document build structure separately from runtime architecture.
-- Define application entry points and deployment units explicitly.
-- Verify the port configuration and startup process independently.
-
-## 9. Definition of Done
-
-This feature is complete when:
-
-- The backend has the agreed Maven multi-module structure.
-- The `core` parent module correctly groups its five child modules.
-- Maven parent references and module declarations are valid.
-- The intended Maven build succeeds.
-- Existing functionality is preserved, or known exceptions are documented.
-- Module dependencies are clear and free of circular dependency problems.
-- Required resources and configuration files remain available.
-- The resulting module structure and build process are documented.
-- Any remaining work required to consolidate runtime execution into a single Spring Boot application is explicitly tracked.
-
-The Maven refactoring must not be considered proof that all services run on a single port. That requirement must be verified separately if it is part of the final target architecture.
+- [ ] All specified modules reside in their designated directory locations.
+- [ ] `mvn clean install` passes successfully from the project root without errors.
+- [ ] No circular dependencies exist across modules.
+- [ ] All existing automated tests continue to pass.
+- [ ] No regressions or unexpected contract changes observed in existing APIs.
+- [ ] Documentation and developer onboarding guide updated to reflect the new layout.
