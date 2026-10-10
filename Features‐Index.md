@@ -14,7 +14,7 @@ This page serves as the single source of truth for tracking the implementation s
 ## Comprehensive Feature Catalog
 | Code | Feature Title | Target Microservices | Priority | Status | Specification Doc |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| **FEAT-001** | Real-time Seat Hold & Release | `booking-service`, Redis | P0 | `🟢 Live` | [[Feature-Booking]] |
+| **CM-0000001** | Refactor Backend Services into a Parent Module | core service | P0 | `🔵 Planned` | [[Feature‐Refactor‐Backend‐Services‐CM‐000001]] |
 | **FEAT-002** | Payment Gateway Integration (VNPay / MoMo) | `payment-service` | P0 | `🟢 Live` | [[Feature-Payment]] |
 | **FEAT-003** | Cinema & Screen Topology Management | `cinema-service`, `admin-frontend` | P1 | `🟢 Live` | [[Feature-Cinema-Management]] |
 | **FEAT-004** | Dynamic Showtime Scheduling Engine | `showtime-service`, `movie-service` | P1 | `🟢 Live` | [[Feature-Showtimes]] |
