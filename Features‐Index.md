@@ -9,12 +9,12 @@ This page is the central index for tracking feature specifications, implementati
 
 ## 1. Status Legend
 
-| Status | Definition |
-|---|---|
-| 🟢 Live | Fully implemented, tested, and running in the target environment. |
-| 🟡 In Progress | Currently being implemented, tested, or reviewed. |
-| 🔵 Planned | Requirements and acceptance criteria are defined and ready for implementation planning. |
-| 🟣 In Design | Requirements, architecture, data modeling, or API contracts are still being discussed. |
+| Status         | Definition                                                                              |
+| -------------- | --------------------------------------------------------------------------------------- |
+| 🟢 Live        | Fully implemented, tested, and running in the target environment.                       |
+| 🟡 In Progress | Currently being implemented, tested, or reviewed.                                       |
+| 🔵 Planned     | Requirements and acceptance criteria are defined and ready for implementation planning. |
+| 🟣 In Design   | Requirements, architecture, data modeling, or API contracts are still being discussed.  |
 
 ---
 
@@ -22,22 +22,22 @@ This page is the central index for tracking feature specifications, implementati
 
 ### 2.1 Backend and Architecture
 
-| Feature ID | Feature Title | Target Modules / Services | Status | Specification |
-|---|---|---|---|---|
-| CM-000001 | Refactor Backend Services into a Parent Module | `core`, `profile`, `movie`, `cinema`, `showtime`, `promotion` | 🔵 Planned | [Feature Specification](Feature‐Refactor‐Backend‐Services‐CM‐000001) |
+| Feature ID | Feature Title                                  | Target Modules / Services                                     | Status     | Specification                                                        |
+| ---------- | ---------------------------------------------- | ------------------------------------------------------------- | ---------- | -------------------------------------------------------------------- |
+| CM-000001  | Refactor Backend Services into a Parent Module | `core`, `profile`, `movie`, `cinema`, `showtime`, `promotion` | 🟢 Live | [Feature Specification](Feature-Refactor-Backend-Services) |
 
 ### 2.2 Frontend
 
-| Feature ID | Feature Title | Target Modules / Services | Status | Specification |
-|---|---|---|---|---|
-| CM-000002 | Feature: Comprehensive Admin Portal UI/UX Refactoring & Design System | `frontend/admin` | 🟢 Live | [Feature Specification](Feature‐Comprehensive‐Admin‐Portal‐Refactoring‐Design‐System‐CM‐000002) |
+| Feature ID | Feature Title                                                         | Target Modules / Services | Status  | Specification                                                                                   |
+| ---------- | --------------------------------------------------------------------- | ------------------------- | ------- | ----------------------------------------------------------------------------------------------- |
+| CM-000002  | Feature: Comprehensive Admin Portal UI/UX Refactoring & Design System | `frontend/admin`          | 🟢 Live | [Feature Specification](Feature‐Comprehensive‐Admin‐Portal‐Refactoring‐Design‐System‐CM‐000002) |
 
 ### 2.3 Cinema and Showtime
 
-| Feature ID | Feature Title | Target Modules / Services | Status | Specification |
-|---|---|---|---|---|
-| FEAT-003 | Cinema & Screen Topology Management | `cinema`, `frontend/admin` | 🟢 Live | [Cinema Management](Feature-Cinema-Management) |
-| FEAT-004 | Dynamic Showtime Scheduling Engine | `showtime`, `movie` | 🟢 Live | [Showtime Management](Feature-Showtimes) |
+| Feature ID | Feature Title                       | Target Modules / Services  | Status  | Specification                                  |
+| ---------- | ----------------------------------- | -------------------------- | ------- | ---------------------------------------------- |
+| FEAT-003   | Cinema & Screen Topology Management | `cinema`, `frontend/admin` | 🟢 Live | [Cinema Management](Feature-Cinema-Management) |
+| FEAT-004   | Dynamic Showtime Scheduling Engine  | `showtime`, `movie`        | 🟢 Live | [Showtime Management](Feature-Showtimes)       |
 
 ---
 
@@ -110,3 +110,4 @@ sequenceDiagram
     Gateway->>Service: Forward request
     Service-->>Gateway: Response
     Gateway-->>User: Return response
+```
