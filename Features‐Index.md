@@ -25,7 +25,7 @@ This page is the central index for tracking feature specifications, implementati
 | Feature ID | Feature Title                                  | Target Modules / Services                                     | Status     | Specification                                                        |
 | ---------- | ---------------------------------------------- | ------------------------------------------------------------- | ---------- | -------------------------------------------------------------------- |
 | CM-000001  | Refactor Backend Services into a Parent Module | `core`, `profile`, `movie`, `cinema`, `showtime`, `promotion` | 🟢 Live | [Feature Specification](Feature-Refactor-Backend-Services) |
-| CM-000004  | Single-Seat Gap Prevention Rule Engine       | `showtime`, `booking`     | 🟡 In Progress | [Feature Specification](Feature-Single-Seat-Gap-Rule) |
+| CM-000004  | Single-Seat Gap Prevention Rule Engine       | `showtime`, `booking`     | 🟢 Live | [Feature Specification](Feature-Single-Seat-Gap-Rule) |
 
 ### 2.2 Frontend
 
